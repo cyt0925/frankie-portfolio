@@ -4,13 +4,13 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let sayT; const say=t=>{$('say').textContent=t;clearTimeout(sayT);sayT=setTimeout(()=>$('say').textContent='',3500)};
 
 // pages: #home #work #about, with the work picture morphing between list and page
-const pages=['home','work','about'], here=()=>pages.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+const pages=['home','work','about'],views=[...pages,'monitor'], here=()=>views.includes(location.hash.slice(1))?location.hash.slice(1):'home';
 const pos={}; let now='';
-function show(){const v=here();if(v===now)return;now=v;
- pages.forEach(p=>$('v-'+p).classList.toggle('on',p===v));
- all('header nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- scrollTo(0,v==='home'?pos.home||0:0);draw()}
-addEventListener('scroll',()=>{if(now==='home'&&here()==='home')pos.home=scrollY},{passive:true});
+function show(){const v=here(),was=now;if(v===now)return;now=v;
+ views.forEach(p=>$('v-'+p).classList.toggle('on',p===v));
+ all('header nav a').forEach(a=>a.hash==='#'+(v==='monitor'?'work':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ scrollTo(0,v==='home'||v==='work'&&was==='monitor'?pos[v]||0:0);draw()}
+addEventListener('scroll',()=>{if(now===here())pos[now]=scrollY},{passive:true});
 addEventListener('hashchange',()=>{const a=now,b=here();if(document.startViewTransition&&!still&&a!==b)document.startViewTransition(show);else show()});
 
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),wide=()=>innerWidth>760;
@@ -22,13 +22,13 @@ $('dots').innerHTML=pgs.map(p=>`<button aria-label="${p.dataset.n}" title="${p.d
 const fit=()=>pgs.every(p=>p.offsetHeight<=innerHeight+2);
 function size(){pgs.forEach(p=>p.style.top=still?'':Math.min(0,innerHeight-p.offsetHeight)+'px')}
 function frame(){run=0;const hd=$('hd').classList;
- if(now!=='home'){const t=document.querySelector('#v-'+now+'>.top').getBoundingClientRect();hd.toggle('d',t.bottom>50);hd.toggle('k',t.top<-24);hd.remove('h','t');return}
+ if(now!=='home'){const t=document.querySelector('#v-'+now+'>.top').getBoundingClientRect();const dk=now!=='work';hd.toggle('d',dk&&t.bottom>50);hd.toggle('k',dk&&t.top<-24);hd.remove('h');return}
  const y=scrollY,T=tops(),H=innerHeight;
  pgs.forEach((p,i)=>{const n=T[i+1];if(n!==undefined&&!still)p.style.setProperty('--c',(cl((y+H-n)/H)*.62).toFixed(3));p.style.visibility=!still&&n!==undefined&&y>=n+1?'hidden':'visible'});
  const under=T.findLastIndex(t=>t<=y+30),p=pgs[Math.max(0,under)],dk=p.classList.contains('dk'),tall=p.offsetHeight>H+2;
- hd.toggle('h',y<H*.6);hd.toggle('d',dk);hd.toggle('t',p.id==='show');hd.toggle('k',dk&&tall&&y>T[Math.max(0,under)]+4);
+ hd.toggle('h',y<H*.6);hd.toggle('d',dk);hd.toggle('k',dk&&tall&&y>T[Math.max(0,under)]+4);
  const k=T.findLastIndex(t=>t<=y+H*.5);$('dots').classList.toggle('d',pgs[k].classList.contains('dk'));
- if(k!==at){at=k;all('#dots button').forEach((b,i)=>i===k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));if(pgs[k].id==='show')play(LAST)}}
+ if(k!==at){at=k;all('#dots button').forEach((b,i)=>i===k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}}
 function wake(){if(!run)run=requestAnimationFrame(frame)}
 const draw=()=>{size();at=-1;wake()};
 addEventListener('scroll',wake,{passive:true});
@@ -38,20 +38,21 @@ const cx=$('cv').getContext('2d'),LAST=65,F={};
 const load=k=>F[k]?0:new Promise(r=>{const m=new Image();m.onload=()=>{F[k]=m;paintAt();r()};m.onerror=r;m.src=`fr/${typeof k==='number'?String(k).padStart(2,'0'):k}.webp`});
 const near=i=>{for(let d=0;d<=LAST;d++){if(F[i-d])return F[i-d];if(F[i+d])return F[i+d]}};
 const P={"deco": [0.7291, 0.5395], "panel": [0.7018, 0.8073], "frame": [0.6052, 0.7767], "elec": [0.5386, 0.4769], "rear": [0.4124, 0.7171], "hinge": [0.2976, 0.544], "stand": [0.1746, 0.4582]};
-const tags=[['rear','背蓋與按鍵',0,-70,'middle'],['frame','金屬背板',0,-70,'middle'],['elec','I/O 支架',0,150,'middle'],['deco','前飾條',48,-74,'middle']];
+const tags=[['rear','背蓋與按鍵',0,-70,'middle'],['frame','金屬背板',0,-70,'middle'],['elec','接頭支架',0,150,'middle'],['deco','前飾條',48,-74,'middle']];
 $('lead').innerHTML=tags.map(([k,t,dx,dy,an])=>{const x=P[k][0]*1120,y=(1-P[k][1])*700;return `<g><circle cx="${x}" cy="${y}" r="5"/><polyline pathLength="1" stroke-dasharray="1" points="${x},${y} ${x+dx},${y+dy}"/><text x="${x+dx}" y="${y+dy+(dy>0?22:-10)}" text-anchor="${an}">${t}</text></g>`}).join('');
 let fr=still?LAST:0,mine=still?1:0,raf=0,goalF=-1;
 function paintAt(){const i=Math.round(fr),f=near(i);if(!f)return;cx.globalAlpha=1;cx.clearRect(0,0,1120,700);if(mine>0&&F.mine&&i===LAST){cx.globalAlpha=1-.8*mine;cx.drawImage(f,0,0,1120,700);cx.globalAlpha=mine;cx.drawImage(F.mine,0,0,1120,700)}else cx.drawImage(f,0,0,1120,700);$('lead').classList.toggle('on',i===LAST&&mine>.6)}
 function play(to){if(goalF===to)return;goalF=to;$('tog').textContent=to===LAST?'合起來':'拆開';if(still){fr=to;mine=to===LAST?1:0;paintAt();return}
  cancelAnimationFrame(raf);const a=fr,m0=mine,T=600+Math.abs(to-a)*36,t0=performance.now()+(a===0?350:0);const f=n=>{const t=cl((n-t0)/T),k=t*t*(3-2*t);fr=a+(to-a)*k;mine=to===LAST?cl((n-t0-T)/450):Math.max(0,m0-t*6);paintAt();if(n<t0+T+500)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();play(LAST)}},{threshold:.55}).observe($('show'));
 $('tog').onclick=()=>play(goalF===LAST?29:LAST);
-Promise.all([0,29,LAST,'mine'].map(load)).then(async()=>{for(const s of[8,4,2,1])await Promise.all([...Array(LAST+1).keys()].filter(i=>!(i%s)).map(load))});
+let got=0;const fetchAll=()=>{if(got||now!=='monitor')return;got=1;Promise.all([0,29,LAST,'mine'].map(load)).then(async()=>{for(const s of[8,4,2,1])await Promise.all([...Array(LAST+1).keys()].filter(i=>!(i%s)).map(load))})};addEventListener('hashchange',()=>setTimeout(fetchAll,50));setTimeout(fetchAll,0);
 
 // character: each line shows the part it comes from
 all('#tr button').forEach((b,i)=>{const on=()=>{all('#tr li').forEach((l,n)=>l.classList.toggle('on',n===i));all('#tp img').forEach((m,n)=>m.classList.toggle('on',n===i))};b.onclick=b.onfocus=on;b.onpointerenter=e=>{if(e.pointerType==='mouse')on()}});
 
 // photo slots: pick a picture, keep a small copy in this browser
-const names={w2:['第二件作品的照片','橫式一張'],w3:['第三件作品的照片','橫式一張'],d1:['手繪草圖','點一下放圖'],d2:['打樣照片','點一下放圖'],d3:['失敗的版本','點一下放圖'],l1:['興趣或收藏','點一下放圖'],l2:['興趣或收藏','點一下放圖'],l3:['興趣或收藏','點一下放圖']};
+const names={w2:['第二件作品','點一下放照片'],w3:['第三件作品','點一下放照片'],d1:['手繪草圖','點一下放圖'],d2:['打樣照片','點一下放圖'],d3:['失敗的版本','點一下放圖'],l1:['興趣或收藏','點一下放圖'],l2:['興趣或收藏','點一下放圖'],l3:['興趣或收藏','點一下放圖']};
 const get=k=>{try{return localStorage.getItem('photo-'+k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem('photo-'+k,v);return true}catch{return false}};
 const mem={};
 
@@ -117,7 +118,7 @@ let rs;addEventListener('resize',()=>{const i=at;size();wake();clearTimeout(rs);
 // arrow keys: up and down move, left and right change view
 const long=s=>{const y=id?goal:scrollY,l=all('#v-'+now+'>section').map(e=>cl(Math.round(e.getBoundingClientRect().top+scrollY-60),0,end())).concat(end()),n=s>0?l.find(v=>v>y+innerHeight*.3):l.findLast(v=>v<y-innerHeight*.3);glide(n===undefined?(s>0?end():0):Math.abs(n-y)>innerHeight*.95?y+s*innerHeight*.8:n)};
 addEventListener('keydown',e=>{const el=e.target.closest?e.target:document.body;if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.isComposing||el.closest('input:not([type=file]),textarea,select,[contenteditable]'))return;const K=e.key;
- if((K==='ArrowLeft'||K==='ArrowRight')&&!e.shiftKey){const n=pages.indexOf(now)+(K==='ArrowRight'?1:-1);if(!pages[n])return;e.preventDefault();if(e.repeat)return;stop();location.hash=pages[n];return}
+ if((K==='ArrowLeft'||K==='ArrowRight')&&!e.shiftKey){const n=now==='monitor'?(K==='ArrowRight'?2:1):pages.indexOf(now)+(K==='ArrowRight'?1:-1);if(!pages[n])return;e.preventDefault();if(e.repeat)return;stop();location.hash=pages[n];return}
  const book=now==='home'&&fit(),space=K===' '&&!el.closest('button,a,label,[tabindex]');const s=K==='ArrowDown'&&!e.shiftKey||book&&(K==='PageDown'||space&&!e.shiftKey)?1:K==='ArrowUp'&&!e.shiftKey||book&&(K==='PageUp'||space&&e.shiftKey)?-1:0;if(!s)return;
  e.preventDefault();if(e.repeat&&id)return;book?turn(s):long(s)})}
 
