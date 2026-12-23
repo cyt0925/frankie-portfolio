@@ -22,7 +22,7 @@ $('dots').innerHTML=pgs.map(p=>`<button aria-label="${p.dataset.n}" title="${p.d
 const fit=()=>pgs.every(p=>p.offsetHeight<=innerHeight+2);
 function size(){pgs.forEach(p=>p.style.top=still?'':Math.min(0,innerHeight-p.offsetHeight)+'px')}
 function frame(){run=0;const hd=$('hd').classList;
- if(now!=='home'){const t=document.querySelector('#v-'+now+'>.top').getBoundingClientRect();hd.toggle('d',t.bottom>50);hd.remove('h','t','k');return}
+ if(now!=='home'){const t=document.querySelector('#v-'+now+'>.top').getBoundingClientRect();hd.toggle('d',t.bottom>50);hd.toggle('k',t.top<-24);hd.remove('h','t');return}
  const y=scrollY,T=tops(),H=innerHeight;
  pgs.forEach((p,i)=>{const n=T[i+1];if(n!==undefined&&!still)p.style.setProperty('--c',(cl((y+H-n)/H)*.62).toFixed(3));p.style.visibility=!still&&n!==undefined&&y>=n+1?'hidden':'visible'});
  const under=T.findLastIndex(t=>t<=y+30),p=pgs[Math.max(0,under)],dk=p.classList.contains('dk'),tall=p.offsetHeight>H+2;
