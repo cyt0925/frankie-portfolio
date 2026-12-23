@@ -48,10 +48,10 @@ function frame(){run=0;if(now!=='home')return;
  const t=still?1:prog($('story'));if(sp<0||still)sp=t;sp+=(t-sp)*.16;if(Math.abs(t-sp)<.0004)sp=t;story(sp);
  const g=still?1:prog($('grow'),innerHeight*.6),k=ss(g,.1,.6);$('gimg').style.clipPath=`inset(${12*(1-k)}% ${14*(1-k)}%)`;$('gimg').style.transform=`scale(${1.08-.08*k})`;$('grow').querySelector('.gt').style.opacity=ss(g,.42,.62);
  const e=still?1:prog($('fin'),innerHeight*.3),ff=near(Math.round(LAST-(LAST-0)*ss(e,.05,.85)));if(ff){c2.clearRect(0,0,1120,700);c2.drawImage(ff,0,0,1120,700)}
- const st=$('story').getBoundingClientRect(),fr=$('fin').getBoundingClientRect();const hr=$('hero').getBoundingClientRect(),hp=still?0:cl(-hr.top/(hr.height-innerHeight));$('hd').classList.toggle('h',hp<.85&&!still);$('hd').classList.toggle('o',!still&&((hp>.6&&st.bottom>60&&sp<.26)||fr.top<30));
+ const st=$('story').getBoundingClientRect(),fr=$('fin').getBoundingClientRect();const hr=$('hero').getBoundingClientRect(),hp=still?0:cl(-hr.top/(hr.height-innerHeight));$('hd').classList.toggle('h',hp<.85&&!still);$('hd').classList.toggle('d',hp<.85&&!still);$('hd').classList.toggle('o',!still&&((hp>.6&&st.bottom>60&&sp<.26)||fr.top<30));
  if(sp!==t)wake()}
 function wake(){if(!run)run=requestAnimationFrame(frame)}
-const draw=()=>{if(now!=='home')$('hd').classList.remove('o','h');sp=-1;wake()};
+const draw=()=>{if(now!=='home')$('hd').classList.remove('o','h','d');sp=-1;wake()};
 addEventListener('scroll',wake,{passive:true});addEventListener('resize',wake);
 Promise.all([0,29,LAST,'mine'].map(load)).then(async()=>{for(const s of[8,4,2,1])await Promise.all([...Array(LAST+1).keys()].filter(i=>!(i%s)).map(load))});
 $('toend').onclick=()=>scrollTo({top:document.body.scrollHeight,behavior:still?'auto':'smooth'});
