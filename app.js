@@ -21,7 +21,7 @@ const load=k=>F[k]?0:new Promise(r=>{const m=new Image();m.onload=()=>{F[k]=m;wa
 const near=i=>{for(let d=0;d<=LAST;d++){if(F[i-d])return F[i-d];if(F[i+d])return F[i+d]}};
 fetch('lines.json').then(r=>r.json()).then(d=>{L=d;L.len=L.lines.map(q=>{let s=0;for(let i=2;i<q.length;i+=2)s+=Math.hypot(q[i]-q[i-2],q[i+1]-q[i-1]);return s});wake()}).catch(()=>{});
 const P={"deco": [0.7291, 0.5395], "panel": [0.7018, 0.8073], "frame": [0.6052, 0.7767], "elec": [0.5386, 0.4769], "rear": [0.4124, 0.7171], "hinge": [0.2976, 0.544], "stand": [0.1746, 0.4582]};
-const tags=[['rear','背蓋與按鍵',0,-70,'middle'],['frame','金屬背板',0,-70,'middle'],['elec','I/O 支架',0,150,'middle'],['deco','前飾條',22,-70,'middle']];
+const tags=[['rear','背蓋與按鍵',0,-70,'middle'],['frame','金屬背板',0,-70,'middle'],['elec','I/O 支架',0,150,'middle'],['deco','前飾條',48,-74,'middle']];
 $('lead').innerHTML=tags.map(([k,t,dx,dy,an])=>{const x=P[k][0]*1120,y=(1-P[k][1])*700;return `<g><circle cx="${x}" cy="${y}" r="5"/><polyline pathLength="1" stroke-dasharray="1" points="${x},${y} ${x+dx},${y+dy}"/><text x="${x+dx}" y="${y+dy+(dy>0?22:-10)}" text-anchor="${an}">${t}</text></g>`}).join('');
 const gs=all('#lead g'),caps=all('.cap').map(e=>({e,a:+e.dataset.a,b:+e.dataset.b}));
 function lines(q,fade){lc.clearRect(0,0,2240,1400);if(!L||fade<=0)return;lc.save();lc.scale(2,2);lc.strokeStyle='#fff';lc.lineWidth=1.6;lc.lineCap=lc.lineJoin='round';lc.globalAlpha=fade;const n=L.lines.length;
