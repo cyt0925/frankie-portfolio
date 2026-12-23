@@ -5,23 +5,25 @@
 <meta name="claude:search" content="機構工程師的個人作品集網站雛形。首頁先介紹本人，往下捲時一台螢幕的線稿自己畫出來，長出材質、變透明、逐層拆開，再接到作品與聯絡方式。另有作品內頁和經歷頁。橘色與淺灰為主，照片位置可以點選放入圖片預覽。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Spline+Sans+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css"></head><body>
-<header id="hd" class="h"><a href="#home"><b>張立翰</b></a><nav aria-label="主選單"><a href="#home">首頁</a><a href="#work">作品</a><a href="#about">經歷</a></nav></header>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header id="hd" class="k h"><a href="#home"><b>張立翰</b></a><nav aria-label="主選單"><a href="#home">首頁</a><a href="#work">作品</a><a href="#about">經歷</a></nav></header>
 
 <main id="v-home">
-<section class="hero">
- <h1>張立翰</h1>
- <label class="slot who" data-key="me"></label>
- <div class="hi"><p class="big">Frankie Chang，機構工程師。</p><p class="big">我把外觀圖變成做得出來的零件。</p><p class="more"><span class="todo">一兩句自我介紹：做了幾年、主要做哪類產品、下一份工作想做什麼。</span></p>
+<section class="hero" id="hero"><div class="hpin">
+ <p class="iam">你好，我是<b>張立翰 Frankie Chang</b></p>
+ <h1>機構工程師</h1>
+ <div class="hi"><p class="big">畫得出來，也做得出來。</p><p class="more"><span class="todo">一兩句自我介紹：做了幾年、主要做哪類產品、下一份工作想做什麼。</span></p>
  <div class="acts"><button class="btn cv">下載履歷 PDF</button><button class="btn line" id="toend">聯絡我</button></div></div>
-</section>
+ <label class="slot who" data-key="me"></label>
+</div></section>
 
 <section class="story" id="story" aria-label="我怎麼做一台螢幕"><div class="pin" id="pin">
- <div class="pale" id="pale"></div>
+ <div class="pale" id="pale"></div><div class="grid" aria-hidden="true"></div>
  <div class="rig" id="rig"><canvas id="cv" width="1120" height="700" role="img" aria-label="螢幕的線稿長出材質，轉到背面，外殼變透明，最後逐層拆開"></canvas><canvas id="ln" width="2240" height="1400" aria-hidden="true"></canvas><svg id="lead" viewBox="0 0 1120 700" aria-hidden="true"></svg></div>
  <div class="cap w" data-a="0" data-b=".17"><h2>先把圖讀懂</h2><p>拿到的是外觀圖。零件怎麼拆、怎麼組、哪裡會露出接縫，要先在圖上想清楚。</p></div>
  <div class="cap" data-a=".25" data-b=".46"><h2>再讓它做得出來</h2><p>背蓋是一整片寬 720 mm 的塑膠件。面積大就容易翹，肋條、肉厚和變形量都得先定好。</p></div>
  <div class="cap" data-a=".48" data-b=".64"><h2><span class="nb">看不到的地方</span><span class="nb">也要設計</span></h2><p>電路板、排線和喇叭都要有位置，接頭要對準開口，金屬件還要能導電防靜電。</p></div>
- <div class="cap r" data-a=".87" data-b="2"><h2>橘線標的是我做的</h2><p>背蓋、金屬背板、I/O 支架、前飾條，還有按鍵與感應器飾板，共 8 個零件。</p></div>
+ <div class="cap r" data-a=".87" data-b="2"><h2>標出來的是我做的</h2><p>背蓋、金屬背板、I/O 支架、前飾條，還有按鍵與感應器飾板，共 8 個零件。</p></div>
 </div></section>
 
 <section class="grow" id="grow"><a class="gpin" href="#work" aria-label="看 32 吋螢幕這件作品"><img data-hero id="gimg" src="img/detail.webp" width="1400" height="875" alt="32 吋螢幕背蓋的飾線與散熱孔"><div class="gt"><h2>32 吋螢幕</h2><p>背蓋、金屬背板與外觀小件的機構設計</p><span>看怎麼做出來的</span></div></a></section>
@@ -57,4 +59,4 @@
 </main>
 <p class="note">雛形。虛線底的文字是待補內容。配色與螢幕畫面為示意。你放進來的照片只存在這台裝置的瀏覽器裡。</p>
 <div id="say" role="status"></div>
-<script src="app.js"></script></body></html>
+<script src="app.js"></script><script src="hero.js"></script></body></html>
