@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>張立翰作品集雛形</title>
+<meta name="claude:search" content="機構工程師的個人作品集網站雛形。首頁先介紹本人，往下捲時一台螢幕的線稿自己畫出來，長出材質、變透明、逐層拆開，再接到作品與聯絡方式。另有作品內頁和經歷頁。橘色與淺灰為主，照片位置可以點選放入圖片預覽。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<header id="hd"><a href="#home"><b>張立翰</b></a><nav aria-label="主選單"><a href="#home">首頁</a><a href="#work">作品</a><a href="#about">經歷</a></nav></header>
+
+<main id="v-home">
+<section class="hero">
+ <h1>張立翰</h1>
+ <label class="slot who" data-key="me"></label>
+ <div class="hi"><p class="big">Frankie Chang，機構工程師。</p><p class="big">我把外觀圖變成做得出來的零件。</p><p class="more"><span class="todo">一兩句自我介紹：做了幾年、主要做哪類產品、下一份工作想做什麼。</span></p>
+ <div class="acts"><button class="btn cv">下載履歷 PDF</button><button class="btn line" id="toend">聯絡我</button></div></div>
+</section>
+
+<section class="story" id="story" aria-label="我怎麼做一台螢幕"><div class="pin" id="pin">
+ <div class="pale" id="pale"></div>
+ <div class="rig" id="rig"><canvas id="cv" width="1120" height="700" role="img" aria-label="螢幕的線稿長出材質，轉到背面，外殼變透明，最後逐層拆開"></canvas><canvas id="ln" width="2240" height="1400" aria-hidden="true"></canvas><svg id="lead" viewBox="0 0 1120 700" aria-hidden="true"></svg></div>
+ <div class="cap w" data-a="0" data-b=".17"><h2>先把圖讀懂</h2><p>拿到的是外觀圖。零件怎麼拆、怎麼組、哪裡會露出接縫，要先在圖上想清楚。</p></div>
+ <div class="cap" data-a=".25" data-b=".46"><h2>再讓它做得出來</h2><p>背蓋是一整片寬 720 mm 的塑膠件。面積大就容易翹，肋條、肉厚和變形量都得先定好。</p></div>
+ <div class="cap" data-a=".48" data-b=".64"><h2><span class="nb">看不到的地方</span><span class="nb">也要設計</span></h2><p>電路板、排線和喇叭都要有位置，接頭要對準開口，金屬件還要能導電防靜電。</p></div>
+ <div class="cap r" data-a=".87" data-b="2"><h2>橘線標的是我做的</h2><p>背蓋、金屬背板、I/O 支架、前飾條，還有按鍵與感應器飾板，共 8 個零件。</p></div>
+</div></section>
+
+<section class="grow" id="grow"><a class="gpin" href="#work" aria-label="看 32 吋螢幕這件作品"><img data-hero id="gimg" src="img/detail.webp" width="1400" height="875" alt="32 吋螢幕背蓋的飾線與散熱孔"><div class="gt"><h2>32 吋螢幕</h2><p>背蓋、金屬背板與外觀小件的機構設計</p><span>看怎麼做出來的</span></div></a></section>
+
+<section class="more2"><h2>其他作品</h2><div class="pair">
+ <article><label class="slot" data-key="w2"></label><h3><span class="todo">第二件作品名稱</span></h3><p><span class="todo">一句話說明它解決了什麼問題</span></p></article>
+ <article><label class="slot" data-key="w3"></label><h3><span class="todo">第三件作品名稱</span></h3><p><span class="todo">一句話說明它解決了什麼問題</span></p></article></div></section>
+
+<section class="skills"><h2>會做的事</h2><div class="skill"><div><h3>設計</h3><ul><li>塑膠件</li><li>鈑金件</li><li><span class="todo">其他</span></li></ul></div><div><h3>工程</h3><ul><li>工程圖與公差</li><li><span class="todo">模具、組裝、測試經驗</span></li></ul></div><div><h3>軟體</h3><ul><li>Creo Parametric</li><li><span class="todo">其他</span></li></ul></div></div><a class="go" href="#about">看完整經歷</a></section>
+
+<section class="fin" id="fin"><div class="fpin"><canvas id="cv2" width="1120" height="700" role="img" aria-label="零件組回一台螢幕"></canvas><div class="ft"><h2><span class="nb">一起做</span><br><span class="nb">下一個產品</span></h2><dl><dt>Email</dt><dd><span class="todo">待補</span></dd><dt>LinkedIn</dt><dd><span class="todo">待補</span></dd></dl></div></div></section>
+</main>
+
+<main id="v-work">
+<section class="wtop"><img data-hero src="img/detail.webp" width="1400" height="875" alt="32 吋螢幕背蓋的飾線與散熱孔"><div class="gt"><h1>32 吋螢幕</h1><p>機構設計，2026 年進入量產階段</p></div></section>
+<section style="padding-top:32px"><dl class="specs"><div><dt>機身</dt><dd>720 × 425 mm</dd></div><div><dt>背蓋</dt><dd>PC+ABS，防火等級 V0</dd></div><div><dt>背板</dt><dd>0.5 mm 鍍鋅鋼板</dd></div><div><dt>負責範圍</dt><dd>8 個零件</dd></div></dl></section>
+<section class="two"><h2>問題</h2><div><p>背蓋寬 720 mm，是一整片塑膠件。這麼大的面積脫模後容易翹曲，邊緣只要彎一點，跟面板之間的縫就看得出來。</p><p style="margin-top:14px"><span class="todo">實際遇到最難的一個問題，以及一開始怎麼判斷原因</span></p></div></section>
+<section><h2>結構</h2><p class="lead">圖片點一下可以放大。</p><div class="walk"><div class="ws"><div class="step" data-i="0"><button class="zoom m" aria-label="放大背蓋"><img src="img/rearin.webp" width="1400" height="875" alt="背蓋內側的補強肋、螺絲柱與卡扣" loading="lazy"></button><h3>背蓋</h3><p>內側用肋條和螺絲柱撐住大面積，中央留出壁掛與支架的固定區。圖面分別規定四個邊允許的變形方向和量。</p></div><div class="step" data-i="1"><button class="zoom m" aria-label="放大金屬背板"><img src="img/plate.webp" width="1400" height="875" alt="沖壓的金屬背板" loading="lazy"></button><h3>金屬背板</h3><p>0.5 mm 的薄板靠沖壓的凸起和折邊取得剛性。電路板鎖在螺柱上，螺柱要通過推拉力、扭力和重複鎖付。</p></div><div class="step" data-i="2"><button class="zoom m" aria-label="放大I/O 支架"><img src="img/inside.webp" width="1400" height="875" alt="背板上的電路板、排線與 I/O 支架" loading="lazy"></button><h3>I/O 支架</h3><p>橫在電路板下緣的鈑金件，替每個接頭開孔定位，同時要導電來防靜電。外觀面要做鹽霧測試。</p></div><div class="step" data-i="3"><button class="zoom m" aria-label="放大接頭開口"><img src="img/io.webp" width="1400" height="875" alt="背蓋下緣的接頭開口" loading="lazy"></button><h3>接頭開口</h3><p>所有開口都朝下，從正面和背面都看不到。支架、電路板和背蓋三個零件要在這裡對齊。</p></div></div><div class="wv"><div class="stack"><button class="zoom on" aria-label="放大背蓋"><img src="img/rearin.webp" width="1400" height="875" alt="背蓋內側的補強肋、螺絲柱與卡扣"></button><button class="zoom" aria-label="放大金屬背板"><img src="img/plate.webp" width="1400" height="875" alt="沖壓的金屬背板"></button><button class="zoom" aria-label="放大I/O 支架"><img src="img/inside.webp" width="1400" height="875" alt="背板上的電路板、排線與 I/O 支架"></button><button class="zoom" aria-label="放大接頭開口"><img src="img/io.webp" width="1400" height="875" alt="背蓋下緣的接頭開口"></button></div></div></div></section>
+<section class="two"><figure><img src="img/back.webp" width="1400" height="875" alt="螢幕背面，支架固定在中央" loading="lazy"></figure><div style="align-self:center"><h2>外觀怎麼落地</h2><p style="margin-top:16px">同一個背蓋上用了多種咬花和局部鏡面拋光，每一區的範圍都要在圖面上分清楚。</p></div></section>
+<section><h2>工作桌</h2><p class="lead">桌上的東西可以拖開來看。照片的位置點一下就能放圖。</p>
+ <div class="desk" id="desk"></div>
+ <div class="steps"><div><h3><span class="todo">第一版</span></h3><p><span class="todo">做了什麼、哪裡不行</span></p></div><div><h3><span class="todo">修改</span></h3><p><span class="todo">改了什麼、為什麼這樣改</span></p></div><div><h3><span class="todo">定案</span></h3><p><span class="todo">最後選了哪個做法</span></p></div></div></section>
+<section><h2>測試</h2><table><thead><tr><th>零件</th><th>驗證項目</th><th>結果</th></tr></thead><tbody><tr><th>背蓋</th><td>四邊變形量</td><td><span class="todo">待補</span></td></tr><tr><th>金屬背板</th><td>螺柱推拉力、扭力、重複鎖付</td><td><span class="todo">待補</span></td></tr><tr><th>I/O 支架</th><td>鹽霧、表面導通</td><td><span class="todo">待補</span></td></tr><tr><th>感應器飾板</th><td>透光率、背膠耐溫與黏著</td><td><span class="todo">待補</span></td></tr></tbody></table></section>
+<section class="two" style="padding-bottom:88px"><h2>結果</h2><div><p><span class="todo">量產後的狀況、改善了多少、重做一次會改哪裡</span></p><a class="go" href="#about">認識做的人</a></div></section>
+</main>
+
+<main id="v-about">
+<section class="bio"><label class="slot p" data-key="me2"></label><div><h1>張立翰</h1><p class="en">Frankie Chang，機構工程師</p><p><span class="todo">自我介紹，約 100 到 150 字。為什麼做機構、最自豪的一個設計決定、下一份工作想做什麼。</span></p><button class="btn cv">下載履歷 PDF</button></div></section>
+<section><h2>經歷</h2><div class="jobs"><div class="job"><span class="todo">年份</span><div><h3><span class="todo">公司與職稱</span></h3><p><span class="todo">負責的產品和零件，寫一件具體做到的事</span></p></div></div><div class="job"><span class="todo">年份</span><div><h3><span class="todo">公司與職稱</span></h3><p><span class="todo">負責的產品和零件，寫一件具體做到的事</span></p></div></div><div class="job"><span class="todo">年份</span><div><h3><span class="todo">學校與科系</span></h3></div></div></div></section>
+<section><h2>技能</h2><div class="skill"><div><h3>設計</h3><ul><li>塑膠件</li><li>鈑金件</li><li><span class="todo">其他</span></li></ul></div><div><h3>工程</h3><ul><li>工程圖與公差</li><li><span class="todo">模具、組裝、測試經驗</span></li></ul></div><div><h3>軟體</h3><ul><li>Creo Parametric</li><li><span class="todo">其他</span></li></ul></div></div></section>
+<section><h2>工作之外</h2><div class="steps"><label class="slot" data-key="l1"></label><label class="slot" data-key="l2"></label><label class="slot" data-key="l3"></label></div></section>
+<section class="end"><h2>聯絡</h2><dl class="spec"><dt>Email</dt><dd><span class="todo">待補</span></dd><dt>LinkedIn</dt><dd><span class="todo">待補</span></dd></dl></section>
+</main>
+<p class="note">雛形。虛線底的文字是待補內容。配色與螢幕畫面為示意。你放進來的照片只存在這台裝置的瀏覽器裡。</p>
+<div id="say" role="status"></div>
+<script src="app.js"></script></body></html>
