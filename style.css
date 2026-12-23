@@ -15,7 +15,9 @@ nav a[aria-current]{color:var(--mark);box-shadow:inset 0 -2px var(--mark)}
 main{display:none}main.on{display:block}
 section{padding:clamp(56px,8vw,112px) var(--gut) 0}
 
+.bio h1{margin-bottom:20px}
 /* hero */
+#hd>a{transition:opacity .25s,visibility .25s}#hd.h>a{opacity:0;visibility:hidden}
 #hd{transition:background .25s,color .25s}#hd.o{background:var(--mark);color:#fff}#hd.o a{color:#fff!important}#hd.o a[aria-current]{box-shadow:inset 0 -2px #fff}
 .hero{position:relative;height:calc(100svh - 60px);min-height:560px;padding:0;overflow:hidden}
 .hero h1{position:absolute;left:var(--gut);top:-.02em;font-size:min(25.5vw,46svh);line-height:1.12;font-weight:900;letter-spacing:-.04em;margin-left:-.05em;white-space:nowrap}

@@ -49,10 +49,10 @@ function frame(){run=0;if(now!=='home')return;
  const t=still?1:prog($('story'));if(sp<0||still)sp=t;sp+=(t-sp)*.16;if(Math.abs(t-sp)<.0004)sp=t;story(sp);
  const g=still?1:prog($('grow'),innerHeight*.35),k=ss(g,.16,.72);$('gimg').style.clipPath=`inset(${24*(1-k)}% ${30*(1-k)}%)`;$('grow').querySelector('.gt').style.opacity=ss(g,.62,.8);
  const e=still?1:prog($('fin'),innerHeight*.3),ff=near(Math.round(LAST-(LAST-0)*ss(e,.05,.85)));if(ff){c2.clearRect(0,0,1120,700);c2.drawImage(ff,0,0,1120,700)}
- const st=$('story').getBoundingClientRect(),fr=$('fin').getBoundingClientRect();$('hd').classList.toggle('o',(st.top<30&&st.bottom>60&&sp<.2)||fr.top<30);
+ const st=$('story').getBoundingClientRect(),fr=$('fin').getBoundingClientRect();$('hd').classList.toggle('h',document.querySelector('.hero h1').getBoundingClientRect().bottom>70);$('hd').classList.toggle('o',(st.top<30&&st.bottom>60&&sp<.2)||fr.top<30);
  if(sp!==t)wake()}
 function wake(){if(!run)run=requestAnimationFrame(frame)}
-const draw=()=>{if(now!=='home')$('hd').classList.remove('o');sp=-1;wake()};
+const draw=()=>{if(now!=='home')$('hd').classList.remove('o','h');sp=-1;wake()};
 addEventListener('scroll',wake,{passive:true});addEventListener('resize',wake);
 Promise.all([0,29,LAST,'in','mine'].map(load)).then(async()=>{for(const s of[8,4,2,1])await Promise.all([...Array(LAST+1).keys()].filter(i=>!(i%s)).map(load))});
 $('toend').onclick=()=>scrollTo({top:document.body.scrollHeight,behavior:still?'auto':'smooth'});
