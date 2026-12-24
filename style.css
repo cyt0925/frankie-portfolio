@@ -170,3 +170,4 @@ main section:not(.pg)>h2,.two h2{font-size:clamp(34px,5vw,80px);font-weight:900}
 @media(prefers-reduced-motion:reduce){.pn,.wp img{transition:none}}
 .show{height:calc(100svh - 60px)}td:last-child,thead th,tbody th{white-space:nowrap}@media(max-width:760px){table{font-size:15px}td,th{font-size:15px;padding-right:12px}}
 .ab h1{font-size:min(12.4vw,27svh);letter-spacing:-.035em}@media(max-width:760px){.ab h1{font-size:21vw}}
+.ab h1{font-size:min(11.8vw,27svh)}@media(max-width:760px){.ab h1{font-size:20vw}.works h2{font-size:32px;white-space:nowrap}}
