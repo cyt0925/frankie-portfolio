@@ -52,7 +52,7 @@ let got=0;const fetchAll=()=>{if(got||now!=='monitor')return;got=1;Promise.all([
 all('#tr button').forEach((b,i)=>{const on=()=>{all('#tr li').forEach((l,n)=>l.classList.toggle('on',n===i));all('#tp img').forEach((m,n)=>m.classList.toggle('on',n===i))};b.onclick=b.onfocus=on;b.onpointerenter=e=>{if(e.pointerType==='mouse')on()}});
 
 // photo slots: pick a picture, keep a small copy in this browser
-const names={w2:['第二件作品','點一下放照片'],w3:['第三件作品','點一下放照片'],d1:['手繪草圖','點一下放圖'],d2:['打樣照片','點一下放圖'],d3:['失敗的版本','點一下放圖'],l1:['興趣或收藏','點一下放圖'],l2:['興趣或收藏','點一下放圖'],l3:['興趣或收藏','點一下放圖']};
+const names={w2:['第二件作品','點一下放照片'],w3:['第三件作品','點一下放照片'],d1:['手繪草圖','點一下放圖'],d2:['打樣照片','點一下放圖'],d3:['失敗的版本','點一下放圖'],l1:['打球','點一下放圖'],l2:['健身','點一下放圖'],l3:['打陀螺','點一下放圖']};
 const get=k=>{try{return localStorage.getItem('photo-'+k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem('photo-'+k,v);return true}catch{return false}};
 const mem={};
 
